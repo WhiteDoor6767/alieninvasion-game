@@ -9,7 +9,7 @@ class Alien(Sprite):
 
         self.image=pygame.image.load('images/alien.bmp')
         w, h = self.image.get_size()
-        self.image = pygame.transform.smoothscale(self.image, (w // 7, h // 7))
+        self.image = pygame.transform.smoothscale(self.image, (w // 6, h // 6))
         self.rect=self.image.get_rect()
         self.screen_rect=screen.get_rect()
 

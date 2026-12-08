@@ -1,18 +1,20 @@
 import pygame
-class Ship():
+from pygame.sprite import Sprite
+class Ship(Sprite):
     def __init__(self,ai_settings,screen):
         """Initialize the ship"""
+        super(Ship,self).__init__()
         self.screen=screen
         self.ai_settings=ai_settings
 
         self.image=pygame.image.load('images/ship.bmp')
         w, h = self.image.get_size()
-        self.image = pygame.transform.smoothscale(self.image, (w // 7, h // 7))
+        self.image = pygame.transform.smoothscale(self.image, (w // 14, h // 14))
         self.rect=self.image.get_rect()
         self.screen_rect=screen.get_rect()
 
         self.rect.centerx=self.screen_rect.centerx
-        self.rect.bottom=self.screen_rect.bottom
+        self.rect.bottom=self.screen_rect.bottom-10
 
         self.center=float(self.rect.centerx)
 
